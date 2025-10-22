@@ -14,12 +14,12 @@ export function parseSearchPage(
   const searchInput = document.querySelector("#navbar > form > div > input");
   const search = searchInput?.getAttribute("value")?.trim();
 
-  rows.forEach((row) => {
+  rows.forEach((row: HTMLElement) => {
     const block: string[] = [];
 
     const tds = row.querySelectorAll("td");
     tds.forEach((td) => {
-      td.querySelectorAll("a").forEach((a) => {
+      td.querySelectorAll("a").forEach((a: HTMLElement) => {
         const href = a.getAttribute("href")?.split("/").pop();
         if (!href.endsWith("#comments")) {
           block.push(href);
@@ -92,14 +92,14 @@ export function parseTorrentPage(html: string, siteUrl: string): TorrentResponse
   const meta: string[] = [];
 
   const metaDivs = document.querySelectorAll("div.panel-body > div > div.col-md-5");
-  metaDivs.forEach(div => {
+  metaDivs.forEach((div: HTMLElement) => {
     const text = div.textContent?.trim();
     if (text) meta.push(text);
   });
 
   // Footer links (e.g., website)
   const footerLinks = document.querySelectorAll("div.panel-footer.clearfix > a");
-  footerLinks.forEach(a => {
+  footerLinks.forEach((a: HTMLElement) => {
     const href = a.getAttribute("href");
     if (href) meta.push(href);
   });
@@ -107,7 +107,7 @@ export function parseTorrentPage(html: string, siteUrl: string): TorrentResponse
   // --- Comments ---
   const comments: Comment[] = [];
   const commentPanels = document.querySelectorAll("#comments > #collapse-comments > div.comment-panel");
-  commentPanels.forEach(commentEl => {
+  commentPanels.forEach((commentEl: HTMLElement) => {
     const author = commentEl.querySelector(".text-default")?.textContent?.trim();
     const image = commentEl.querySelector(".avatar")?.getAttribute("src");
     const imageUrl = image === "/static/img/avatar/default.png" ? `${siteUrl}${image}` : image;

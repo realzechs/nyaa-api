@@ -28,7 +28,7 @@ export interface Comment {
 
 export interface FileItem {
   file: string;
-  size: string;
+  size: string | null;
   files: FileItem[] | null;
 }
 
@@ -36,7 +36,7 @@ export interface TorrentResponse {
   title: string;
   category: string;
   uploader: string;
-  uploaderProfile: string;
+  uploaderProfile: string | null;
   website: string;
   size: string;
   date: string;
