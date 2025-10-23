@@ -14,12 +14,12 @@ export function parseSearchPage(
   const searchInput = document.querySelector("#navbar > form > div > input");
   const search = searchInput?.getAttribute("value")?.trim();
 
-  rows.forEach((row: HTMLElement) => {
+  rows.forEach((row: Element) => {
     const block: string[] = [];
 
     const tds = row.querySelectorAll("td");
     tds.forEach((td) => {
-      td.querySelectorAll("a").forEach((a: HTMLElement) => {
+      td.querySelectorAll("a").forEach((a: Element) => {
         const href = a.getAttribute("href")?.split("/").pop();
         if (!href.endsWith("#comments")) {
           block.push(href);
@@ -68,7 +68,7 @@ export function parseSearchPage(
       lastPage = 1;
     } else {
       const pageLinks = Array.from(pagination)
-        .map((li) => (li as HTMLElement).querySelector("a")?.textContent?.trim())
+        .map((li) => (li as Element).querySelector("a")?.textContent?.trim())
         .filter(Boolean)
         .slice(-2);
 
@@ -92,14 +92,14 @@ export function parseTorrentPage(html: string, siteUrl: string): TorrentResponse
   const meta: string[] = [];
 
   const metaDivs = document.querySelectorAll("div.panel-body > div > div.col-md-5");
-  metaDivs.forEach((div: HTMLElement) => {
+  metaDivs.forEach((div: Element) => {
     const text = div.textContent?.trim();
     if (text) meta.push(text);
   });
 
   // Footer links (e.g., website)
   const footerLinks = document.querySelectorAll("div.panel-footer.clearfix > a");
-  footerLinks.forEach((a: HTMLElement) => {
+  footerLinks.forEach((a: Element) => {
     const href = a.getAttribute("href");
     if (href) meta.push(href);
   });
@@ -107,7 +107,7 @@ export function parseTorrentPage(html: string, siteUrl: string): TorrentResponse
   // --- Comments ---
   const comments: Comment[] = [];
   const commentPanels = document.querySelectorAll("#comments > #collapse-comments > div.comment-panel");
-  commentPanels.forEach((commentEl: HTMLElement) => {
+  commentPanels.forEach((commentEl: Element) => {
     const author = commentEl.querySelector(".text-default")?.textContent?.trim();
     const image = commentEl.querySelector(".avatar")?.getAttribute("src");
     const imageUrl = image === "/static/img/avatar/default.png" ? `${siteUrl}${image}` : image;
@@ -141,27 +141,27 @@ export function parseTorrentPage(html: string, siteUrl: string): TorrentResponse
   };
 }
 
-function parseFileTree(element: HTMLElement): FileItem[] {
+function parseFileTree(element: Element): FileItem[] {
   const nodes: FileItem[] = [];
 
   const listEl = element.querySelector("ul");
   if (!listEl) return [];
 
-  const lis = Array.from(listEl.children).filter(li => (li as HTMLElement).tagName === "LI");
+  const lis = Array.from(listEl.children).filter(li => (li as Element).tagName === "LI");
   for (const li of lis) {
-    const folderAnchor = (li as HTMLElement).querySelector("a.folder");
+    const folderAnchor = (li as Element).querySelector("a.folder");
     if (folderAnchor) {
       const folderName = folderAnchor.textContent?.trim();
-      const children = parseFileTree((li as HTMLElement));
+      const children = parseFileTree((li as Element));
       nodes.push({ file: folderName, size: null, files: children });
       continue;
     }
 
-    const sizeSpan = (li as HTMLElement).querySelector("span.file-size");
+    const sizeSpan = (li as Element).querySelector("span.file-size");
     const rawSize = sizeSpan?.textContent?.trim();
     const size = rawSize.replace(/[()]/g, "");
 
-    const liClone = (li as HTMLElement).cloneNode(true) as HTMLElement;
+    const liClone = (li as Element).cloneNode(true) as Element;
     sizeSpan?.remove();
     liClone.querySelectorAll("i.fa-file, span.file-size").forEach(n => n.remove());
 
